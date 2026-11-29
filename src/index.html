@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rebate Finder</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f4e9c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rebates">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>
+      Rebate Finder
+      <small id="cnt"></small>
+    </h1>
+    <input id="q" type="search" placeholder="Search brand or item..." autocomplete="off">
+    <div class="f">
+      <select id="seg"></select>
+      <select id="size"></select>
+    </div>
+    <div class="f">
+      <input id="mn" type="number" min="0" inputmode="decimal" placeholder="Min MRP Rs">
+      <input id="mx" type="number" min="0" inputmode="decimal" placeholder="Max MRP Rs">
+      <button id="settings" class="g" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <!-- Settings Modal -->
+  <dialog id="settingsModal">
+    <div class="modal-header">
+      <h2>Settings</h2>
+      <button id="closeSettings" class="g" aria-label="Close settings">×</button>
+    </div>
+    <div class="modal-content">
+      <section class="settings-section">
+        <h3>Custom Products</h3>
+        <p class="settings-hint">Add your own products not in the built-in database</p>
+
+        <form id="addProductForm" class="product-form">
+          <div class="form-row">
+            <select id="customSegment" required aria-label="Segment">
+              <option value="">Select segment</option>
+            </select>
+            <input id="customName" type="text" placeholder="Product name" required aria-label="Product name" maxlength="100">
+          </div>
+          <div class="form-row">
+            <select id="customSize" required aria-label="Size">
+              <option value="">Select size</option>
+            </select>
+            <input id="customUnits" type="number" min="1" placeholder="Units/case" required aria-label="Units per case">
+          </div>
+          <div class="form-row">
+            <input id="customMrp" type="number" min="0" step="0.01" placeholder="MRP (Rs)" required aria-label="MRP" inputmode="decimal">
+            <input id="customRebate" type="number" min="0" step="0.01" placeholder="Rebate/case (Rs)" required aria-label="Rebate per case" inputmode="decimal">
+          </div>
+          <button type="submit" class="primary">Add Product</button>
+        </form>
+
+        <div id="customProductsList" class="custom-products-list"></div>
+      </section>
+
+      <section class="settings-section">
+        <h3>Data</h3>
+        <button id="clearCases" class="g danger">Clear all entered cases</button>
+        <button id="clearCustomProducts" class="g danger">Clear all custom products</button>
+        <button id="resetAll" class="g danger">Reset everything</button>
+      </section>
+    </div>
+  </dialog>
+
+  <main>
+    <div id="list"></div>
+    <div style="text-align:center">
+      <button class="g" id="more" hidden>Show more</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="tt" id="tot"></div>
+    <button class="g" id="clr">Clear</button>
+  </footer>
+
+  <script type="import" src="app.js"></script>
+</body>
+</html>
