@@ -1,0 +1,18 @@
+{
+  "name": "rebate-finder",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {},
+  "keywords": [],
+  "description": "A PWA for searching alcohol rebates per case",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "license": "MIT"
+}
